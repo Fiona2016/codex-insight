@@ -7,16 +7,18 @@ description: Use when the user asks for Codex usage analytics, an /insights-like
 
 ## Quick Start
 
+Resolve `<skill-dir>` to the directory containing this `SKILL.md`.
+
 Run the bundled script:
 
 ```bash
-python3 /Users/fiona/.codex/skills/codex-insights/scripts/codex_insights.py --days 30
+python3 <skill-dir>/scripts/codex_insights.py --days 30
 ```
 
 The script writes:
 
-- `/Users/fiona/.codex/usage-insights/report.html`
-- `/Users/fiona/.codex/usage-insights/report.json`
+- `~/.codex/usage-insights/report.html`
+- `~/.codex/usage-insights/report.json`
 
 After running it, read `report.json` for exact numbers and summarize the high-signal patterns for the user. Link the HTML report path so the user can open the full report.
 
@@ -35,18 +37,18 @@ When summarizing this section, prefer the skill candidates over generic suggesti
 Use this when the user wants Claude-Code-style narrative depth:
 
 ```bash
-python3 /Users/fiona/.codex/skills/codex-insights/scripts/codex_insights.py --days 30 --llm-context
+python3 <skill-dir>/scripts/codex_insights.py --days 30 --llm-context
 ```
 
 This also writes:
 
-- `/Users/fiona/.codex/usage-insights/llm-context.json`
-- `/Users/fiona/.codex/usage-insights/llm-prompt.md`
+- `~/.codex/usage-insights/llm-context.json`
+- `~/.codex/usage-insights/llm-prompt.md`
 
 Read `llm-prompt.md`, use `llm-context.json` as the only evidence, and produce JSON matching the prompt schema. Write it to:
 
 ```text
-/Users/fiona/.codex/usage-insights/llm-insights.json
+~/.codex/usage-insights/llm-insights.json
 ```
 
 Then rerun the script. If `llm-insights.json` exists, the HTML report renders a `Model Narrative` section above the deterministic evidence sections.
@@ -61,9 +63,9 @@ Use `--limit N` to cap parsed session files after date filtering. Default is 100
 
 Use `--output-dir PATH` to write reports somewhere else.
 
-Use `--no-archived` to skip `/Users/fiona/.codex/archived_sessions`.
+Use `--no-archived` to skip `~/.codex/archived_sessions`.
 
-Use `--include-browser` to also scan `/Users/fiona/.codex/browser/sessions`.
+Use `--include-browser` to also scan `~/.codex/browser/sessions`.
 
 Use `--llm-context` to write the compact context and model prompt for narrative synthesis.
 
