@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Insights"
+  short_description: "Generate local Codex usage insight reports"
+  default_prompt: "Generate a Codex usage insights report for my recent sessions."
